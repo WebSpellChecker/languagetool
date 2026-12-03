@@ -5620,6 +5620,16 @@ Copyright (C) 2012 Jaume Ortolà i Font
         </pattern>
         <disambig action="filter" postag="V.N.*|AQ.*"/>
     </rule>
+    <rule id="dur_a_terme_verb" name="dur a terme, verb">
+        <pattern>
+            <marker>
+                <token postag="V.*" postag_regexp="yes" regexp="yes" inflected="yes">dur|portar</token>
+            </marker>
+            <token>a</token>
+            <token inflected="yes" regexp="yes">terme|consulta|cap</token>
+        </pattern>
+        <disambig action="filter" postag="V.*"/>
+    </rule>
     <rulegroup id="PrimPersPresSing" name="verb primera persona present singular ">
         <rule>
             <antipattern>
@@ -10532,16 +10542,28 @@ Copyright (C) 2012 Jaume Ortolà i Font
             </disambig>
         </rule>
     </rulegroup>
-    <rule id="llavors" name="llavors">
-        <pattern>
-            <token><exception postag="D[^R]0FP0" postag_regexp="yes"/></token>
-            <marker>
-                <token>llavors</token>
-            </marker>
-            <token><exception postag="AQ.[FC][NP]." postag_regexp="yes"/></token>
-        </pattern>
-        <disambig action="filter" postag="RG.*"/>
-    </rule>
+    <rulegroup id="llavors" name="llavors">
+        <rule>
+            <pattern>
+                <marker>
+                    <token postag="NCFP000">llavors</token>
+                </marker>
+                <token regexp="yes">de|d'</token>
+                <token postag="N.*" postag_regexp="yes"/>
+            </pattern>
+            <disambig action="filter" postag="NCFP000"/>
+        </rule>
+        <rule>
+            <pattern>
+                <token><exception postag="D[^R]0FP0" postag_regexp="yes"/></token>
+                <marker>
+                    <token>llavors</token>
+                </marker>
+                <token><exception postag="AQ.[FC][NP]." postag_regexp="yes"/></token>
+            </pattern>
+            <disambig action="filter" postag="RG.*"/>
+        </rule>
+    </rulegroup>
     <rule id="bon" name="bon (adj)">
         <pattern>
             <marker>
@@ -24491,6 +24513,31 @@ Copyright (C) 2012 Jaume Ortolà i Font
             </pattern>
             <disambig action="add">
                 <wd lemma="Mach" pos="NPCNSP0"/>
+            </disambig>
+        </rule>
+        <rule>
+            <pattern case_sensitive="yes">
+                <marker>
+                    <token>MiG</token>
+                </marker>
+                <token spacebefore="no">-</token>
+                <token spacebefore="no" regexp="yes">\d+</token>
+            </pattern>
+            <disambig action="add">
+                <wd lemma="MiG" pos="NPCNMN0"/>
+            </disambig>
+        </rule>
+        <rule>
+            <pattern case_sensitive="yes">
+                <marker>
+                    <token>MiG</token>
+                </marker>
+                <token>I</token>
+                <token spacebefore="no">-</token>
+                <token spacebefore="no" regexp="yes">\d+</token>
+            </pattern>
+            <disambig action="add">
+                <wd lemma="MiG" pos="NPCNMN0"/>
             </disambig>
         </rule>
     </rulegroup>

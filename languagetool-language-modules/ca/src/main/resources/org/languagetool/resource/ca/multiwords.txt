@@ -1,5 +1,35 @@
 #Catalan multiwords file used for chunking
 #separatorRegExp=[\t;]
+Agnes Martin;NPFSSP0
+Antonin Carême;NPMSSP0
+Marie-Antoine Carème;NPMSSP0
+César Ritz;NPMSSP0
+grup de Lie;NCMS000
+grups de Lie;NCMP000
+Rey Pastor;NPCNSP0
+Manuel Lattur;NPMSSP0
+conjectura de Birch;NCFS000
+P versus NP;NCCN000
+flux de Ricci;NCMS000
+conjectura de Collatz;NCFS000
+BCN Checkpoint;NPMSO00
+Giuseppe Guarneri;NPMSSP0
+Guarneri del Gesù;NPMSSP0
+Prélude à l'après-midi d'un faune;NPMSO00
+Peter Schmidl;NPMSSP0
+La Cañada Flintridge;NPFSG00
+Jet Propulsion Laboratory;NPMSO00
+Mariner 10;NPFSO00
+Iuri Temirkànov;NPMSSP0
+Serguei Kírov;NPMSSP0
+Anna Ivànovna;NPFSSP0
+Gottfried Leibniz;NPMSSP0
+Eider Rodriguez Martin;NPFSSP0
+Eider Rodriguez;NPFSSP0
+Le Parisien;NPMSO00
+France Info;NPCNO00
+llibre catàleg;NCMS000
+castell de Santueri;NPMSG00
 Oliva Sabuco;NPFSSP0
 Pablo Sarasate;NPMSSP0
 Milutin Milanković;NPMSSP0
@@ -11836,7 +11866,7 @@ Google Assistant	NCMS000
 Sant Silvestre	NCCS000
 Santa Coloma	NPCSG00
 Temporada Alta	NPCSO00
-Santa Claus	NPMSSP0
+Santa Claus	NPMNSP0
 Cole Porter	NPMSSP0
 Pax Romana	NCFS000
 Pax Americana	NCFS000
