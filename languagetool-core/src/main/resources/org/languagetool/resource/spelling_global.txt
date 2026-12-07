@@ -2102,6 +2102,7 @@ Jean-Paul Sartre
 Bertrand Russell
 Gottlob Frege
 Gottfried Wilhelm Leibniz
+Gottfried Leibniz
 Michel Foucault
 John Rawls
 Saul Kripke
@@ -5024,6 +5025,7 @@ DreamWorks Animation
 DreamWorks Pictures
 Académie des sciences
 Charles Schwab
+Charles Schwab Corporation
 Redwood City
 Vinícius Júnior
 Vinícius Jr
@@ -9467,6 +9469,7 @@ Levenshtein
 Hyundai i30
 Louise Glück
 Clay Mathematics Institute
+Clay Institute
 Arthur Koestler
 Andreas Lubitz
 Google One
@@ -15700,6 +15703,7 @@ Wolfsburg
 Jesús Huerta de Soto
 Talking Heads
 Augustin-Louis Cauchy
+Augustin Louis Cauchy
 Cauchy
 Guido Fubini
 Fubini
@@ -16034,6 +16038,8 @@ Petr Pavel
 Jennifer Hermoso
 Jenni Hermoso
 # START SCIENTIFIC NAMES
+Colocasia esculenta
+Stevia rebaudiana
 Delonix regia
 Melanerpes formicivorus
 Camellia sinensis
@@ -21828,6 +21834,7 @@ Jaime Gil de Biedma
 Gil de Biedma
 La Fenice
 La Scala
+Teatro alla Scala
 Teatro Comunale
 André Comte-Sponville
 Comte-Sponville
@@ -31498,3 +31505,13 @@ Nick Parker
 Nicholas Parker
 Chris Malachowsky
 Curtis Priem
+Mary Peltola
+Elite Model Management
+Elite Model
+Hunter Schafer
+Oxford Brookes University
+Oxford Brookes
+Levent Alpöge
+Tristan Buckmaster
+Mirosław Hermaszewski
+Josh Giddey

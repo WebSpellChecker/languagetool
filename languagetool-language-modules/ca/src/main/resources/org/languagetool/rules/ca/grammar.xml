@@ -4231,6 +4231,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>La dada deixa obert el camí a la reflexió.</example>
                 <example>Barreja diagnòstic i ideologia.</example>
                 <example>Mescla diagnòstics i ideologia.</example>
+                <example>Amb llavors de sèsam torrades lleugerament.</example>
                 <!-- TODO: 
                 Els costats superior i laterals.
                 ambiguous: té una manera de jugar aquestes gires tan femenina
@@ -8945,9 +8946,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <example>Una preposició seguida de verb conjugat.</example>
                 </antipattern>
                 <antipattern>
-                    <token inflected="yes">aula</token>
+                    <token inflected="yes" regexp="yes">aula|grup</token>
                     <token regexp="yes">de|d'</token>
-                    <token>dibuix</token>
+                    <token regexp="yes">dibuix|prova</token>
+                    <example>Eren el nostre grup de prova.</example>
                 </antipattern>
                 <antipattern>
                     <token regexp="yes">quantitat|percentatge</token>
@@ -11925,7 +11927,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <pattern>
                     <token skip="-1">si<exception postag="V.I[PIS].*|V.SI.*|C.*|PR.*" postag_regexp="yes" scope="next"/></token>
                     <marker>
-                        <token postag="V.(S.|I[FC]).*" postag_regexp="yes" skip="-1"><exception postag="V.I[PIS].*|V.SI.*" postag_regexp="yes"/><exception postag="C.*" postag_regexp="yes" scope="next"/></token>
+                        <token postag="V.(S.|I[FC]).*" postag_regexp="yes" skip="-1"><exception postag="V.I[PIS].*|V.SI.*" postag_regexp="yes"/><exception postag="C.*" postag_regexp="yes" scope="next"/><exception scope="next" regexp="yes">[:;]</exception></token>
                     </marker>
                     <token postag="V.I[FC].*" postag_regexp="yes"/>
                 </pattern>
@@ -15952,6 +15954,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token postag="V.N.*" postag_regexp="yes"/>
                     <token postag="P.*" postag_regexp="yes" spacebefore="no"/>
                 </antipattern>
+                <antipattern>
+                    <token skip="20">entre</token>
+                    <token>hi</token>
+                    <token regexp="yes">ha|havia</token>
+                    <token postag="V.N.*" postag_regexp="yes"/>
+                    <example>Entre els objectius d’aquest pla hi ha reforçar la cobertura.</example>
+                </antipattern>
                 <pattern>
                     <token postag="VA.*" postag_regexp="yes" inflected="yes">haver<exception postag="_obligacio|V.P.*" postag_regexp="yes"/></token>
                     <token min="0" max="2" postag="RG.*|LOC_ADV" postag_regexp="yes"><exception postag="[DP].*" postag_regexp="yes"/></token>
@@ -16715,6 +16724,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <rule>
                 <antipattern>
                     <token postag="_GN_MS">vas</token>
+                </antipattern>
+                <antipattern>
+                    <token postag="VM.*" postag_regexp="yes"/>
+                    <token>força</token>
+                    <token postag="A.*|RG|LOC_ADV" postag_regexp="yes"/>
+                    <example>Vas força de pressa.</example>
                 </antipattern>
                 <pattern>
                     <token postag="SENT_START|CC|_PUNCT.*|V.[SI].*" postag_regexp="yes" skip="-1"><exception postag="PR.*" postag_regexp="yes" scope="next"/><exception scope="next">perquè</exception></token>
@@ -22426,6 +22441,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token>si</token>
             </antipattern>
             <antipattern>
+                <token>si</token>
+                <token>i</token>
+                <token regexp="yes">sols|només|solament</token>
+                <token>si</token>
+            </antipattern>
+            <antipattern>
                 <token>que</token>
                 <token>si</token>
                 <token postag="D.*" postag_regexp="yes"/>
@@ -25764,6 +25785,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token>com</token>
                 <token postag="DI.*" postag_regexp="yes"/>
             </antipattern>
+            <antipattern>
+                <token>com</token>
+                <token min="0" regexp="yes">['"‘“«]</token>
+                <token regexp="yes">el|els|lo|los|la|les|las|il|gli|le|the|en|na</token>
+                <example>també conegut com La Scala de Milà</example>
+            </antipattern>
             <rule>
                 <antipattern>
                     <token inflected="yes" regexp="yes">astre|estrella|mestre|prestigi|nom|persona|personalitat|personatge|escultor|obra|empreses|actor|artista|pintor|autor|DJ|sèrie|escriptor|novel·lista</token>
@@ -25797,7 +25824,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <token>com<exception scope="previous" regexp="yes">tals?|molt</exception><exception postag="allow_com"/></token>
                     </marker>
                     <token min="0" regexp="yes">['"‘“«]</token>
-                    <token postag="[AN].*|_possible_nompropi|UNKNOWN|_english_ignore_" postag_regexp="yes"><exception>a</exception><exception inflected="yes" regexp="yes">el|un|tot</exception><exception regexp="yes">['"‘“«]|las|il|gli|los|le|the</exception></token>
+                    <token postag="[AN].*|_possible_nompropi|UNKNOWN|_english_ignore_" postag_regexp="yes"><exception>a</exception><exception inflected="yes" regexp="yes">el|un|tot</exception><exception regexp="yes">['"‘“«]</exception></token>
                 </pattern>
                 <message>Probablement cal escriure <suggestion>com a</suggestion> ('en qualitat de', 'amb caràcter de', 'en funció de').</message>
                 <example correction="com a">Francesc Sabaté Llopart, conegut <marker>com</marker> Quico Sabaté</example>
@@ -34988,6 +35015,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="CONFUSIONS" name="Confusions" type="grammar">
+        <rule id="SIGUEU_SEGUIU" name="sigueu + gerundi -> seguiu/continueu">
+            <pattern>
+                <marker>
+                    <token>sigueu</token>
+                </marker>
+                <token postag="V.G.*" postag_regexp="yes"/>
+            </pattern>
+            <message>¿Volíeu dir <suggestion>continueu</suggestion> o <suggestion>seguiu</suggestion> (del verb 'seguir')?</message>
+            <example correction="continueu|seguiu">L'important és que <marker>sigueu</marker> cobrant.</example>
+        </rule>
         <rule id="PLANTETA_PLANETA" name="planteta planeta">
             <pattern>
                 <token postag="D..M.." postag_regexp="yes"/>
@@ -40542,6 +40579,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token>igual</token>
                 <token postag="V.[IS].*" postag_regexp="yes"/>
             </antipattern>
+            <antipattern>
+                <token>cada</token>
+                <token regexp="yes">vegada|volta|cop</token>
+                <token>més</token>
+            </antipattern>
             <pattern>
                 <token>més<exception scope="previous" regexp="yes">mai|com</exception><exception scope="previous" postag="_GN_MS"/></token>
                 <token>igual<exception scope="next" regexp="yes">de|d'</exception></token>
@@ -40859,6 +40901,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="hauria d'esmenar">Els <marker>hauria d'esmena</marker>.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token postag="VM.*" postag_regexp="yes"/>
+                    <token>força</token>
+                    <token postag="A.*|RG|LOC_ADV" postag_regexp="yes"/>
+                    <example>Vas força de pressa.</example>
+                </antipattern>
                 <pattern raw_pos="yes">
                     <token regexp="yes">&anar_auxiliar;</token>
                     <token postag="NCFS000" regexp="yes">\p{Ll}.*a<exception postag="V.P.*|AQ.*" postag_regexp="yes"/><exception regexp="yes">&noms_que_no_donen_infinitiu;</exception></token>
@@ -44197,13 +44245,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <token>set<exception postag="_GN_.*|_possible_nompropi" postag_regexp="yes"/></token>
                     </marker>
                     <token skip="3" postag="V...3P.." postag_regexp="yes"/>
-                    <token postag="A...S.|_GN_.S" postag_regexp="yes"/>
+                    <token postag="A...S." postag_regexp="yes"/>
                 </pattern>
                 <message>¿Volíeu dir <suggestion>se't</suggestion>?</message>
                 <example correction="Se't"><marker>Set</marker> menjaran viu.</example>
                 <example>D'aquests, set corresponen a les produccions més destacades.</example>
                 <example>La Llibreria Alguer Set va obrir al setembre de l'any 2006.</example>
                 <example>Dos dels set van ser alliberats a final de juny.</example>
+                <example>Set tenien només una dosi.</example>
             </rule>
         </rulegroup>
         <rulegroup id="DI_DIR" name="di > dir / si">
@@ -46300,6 +46349,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>¿Volíeu dir <suggestion>l'ha</suggestion> (del verb 'haver')?</message>
                 <suggestion>el</suggestion>
                 <example correction="l'ha|el">El premi <marker>la</marker> recollit la seva filla.</example>
+                <example>Què hi havia que la fes enfadar tant?</example>
+                <example>la crisi de la Fiat</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="LA_LHA_TRETA" name="la / l'ha treta">
+            <rule>
+                <pattern raw_pos="yes">
+                    <token postag="PT.*" postag_regexp="yes"/>
+                    <marker>
+                        <token>la</token>
+                    </marker>
+                    <token postag_regexp="yes" postag="V.P..SF." skip="3"/>
+                    <token>?</token>
+                </pattern>
+                <message>¿Volíeu dir <suggestion>l'ha</suggestion> (del verb 'haver')?</message>
+                <example correction="l'ha">D'on <marker>la</marker> treta?</example>
+                <example correction="l'ha">Qui <marker>la</marker> feta?</example>
+            </rule>
+            <rule default="off">
+                <!-- too greedy -->
+                <pattern raw_pos="yes">
+                    <token postag="NC[FC]S000|A..[FC]S.|V.P..SF." postag_regexp="yes"><exception negate_pos="yes" postag="NC[FC]S000|A..[FC]S.|V.P..SF.|_GN_FS" postag_regexp="yes"/></token>
+                    <marker>
+                        <token>la<exception scope="previous" postag="SPS00|LOC_PREP|V.*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token postag="V.P..SF." postag_regexp="yes"><exception postag="V.[SI].*" postag_regexp="yes"/></token>
+                    <token postag="D.*" postag_regexp="yes"><exception postag="SPS00"/><exception regexp="yes">es|en</exception></token>
+                </pattern>
+                <message>¿Volíeu dir <suggestion>l'ha</suggestion> (del verb 'haver')?</message>
+                <example correction="l'ha">La invitació <marker>la</marker> recollida la seva filla.</example>
                 <example>Què hi havia que la fes enfadar tant?</example>
                 <example>la crisi de la Fiat</example>
             </rule>
@@ -54398,6 +54477,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token postag="V.N.*" postag_regexp="yes"/>
                 <example>No vaig saber què dir-li perquè no sabia ben bé què havia passat.</example>
             </antipattern>
+            <antipattern>
+                <token inflected="yes">ser</token>
+                <token postag="V.P.*" postag_regexp="yes"/>
+                <token>perquè</token>
+                <example>Va ser investigada perquè aleshores era la directora executiva.</example>
+            </antipattern>
             <rule>
                 <pattern>
                     <token regexp="yes">no|tampoc|ni</token>
@@ -57077,6 +57162,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token>esta</token>
                     <token postag="_PUNCT"/>
                 </antipattern>
+                <antipattern>
+                    <token>esta</token>
+                    <token postag="V.G.*" postag_regexp="yes"/>
+                </antipattern>
                 <pattern>
                     <marker>
                         <token>esta<exception scope="previous" postag="SPS00|LOC_PREP" postag_regexp="yes"/></token>
@@ -57087,7 +57176,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="Està|Aquesta"><marker>Esta</marker> molt bé.</example>
                 <example correction="Està|Aquesta"><marker>Esta</marker> boníssim.</example>
                 <example correction="Està|Aquesta"><marker>Esta</marker> disponible.</example>
-                <example correction="Està|Aquesta"><marker>Esta</marker> escrivint la carta.</example>
                 <example correction="està|aquesta">N'<marker>esta</marker> fins al capdamunt.</example>
                 <example correction="està|aquesta">Li <marker>esta</marker> agraït.</example>
                 <example correction="està|aquesta">Li <marker>esta</marker> agraïda.</example>
@@ -57121,6 +57209,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 </pattern>
                 <message>¿Volíeu dir <suggestion>està</suggestion> (del verb 'estar')?</message>
                 <example correction="està">M'<marker>esta</marker> començant a agradar.</example>
+                <example correction="Està"><marker>Esta</marker> escrivint la carta.</example>
             </rule>
             <rule>
                 <antipattern>
@@ -65282,7 +65371,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <pattern>
                     <token>ex</token>
                     <token>-</token>
-                    <token postag="[NA].*|V.P.*" postag_regexp="yes"><exception regexp="yes">\p{Lu}.*|primer(a|s|es)?|alts?|x.+|número|mà</exception></token>
+                    <token postag="[NA].*|V.P.*" postag_regexp="yes"><exception regexp="yes">\p{Lu}.*|primer|primera|primers|primeres|alt|alta|altes|altes|x.+|número|mà</exception></token>
                 </pattern>
                 <message>Normalment s'escriu sense guionet.</message>
                 <suggestion><match no="1"/><match no="3"/></suggestion>
@@ -65298,6 +65387,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>Dos ex-guàrdies civils van ser detinguts.</example>
                 <example>L'ex-conservadora en cap.</example>
                 <example>L'ex-director general</example>
+                <example>ex-alta comissionada de l'ONU</example>
             </rule>
             <rule id="PREFIXOS_SENSE_GUIONET_VERBS" name="prefixos sense guionet: *auto-anomenava *re-dirigia">
                 <antipattern>
@@ -70174,7 +70264,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <suggestion>què</suggestion>
                 <example correction="què">No sé ni <marker>que</marker> fer.</example>
             </rule>
-            <rule default="temp_off">
+            <rule default="off">
                 <pattern>
                     <token>què</token>
                     <token postag="V.N.*" postag_regexp="yes"/>
@@ -70188,7 +70278,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <suggestion>què</suggestion>
                 <example correction="què">No sé què dir ni <marker>que</marker> fer.</example>
             </rule>
-            <rule default="temp_off">
+            <rule default="off">
                 <pattern>
                     <token inflected="yes">saber</token>
                     <marker>
@@ -70619,15 +70709,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token regexp="yes">ja|no|potser|encara</token>
             </antipattern>
             <antipattern>
-                <!-- semblar/parèixer + completiva: sí/no ("Que sembla que plou?"). Els verbs
-                     epistèmics/volitius (creure, pensar, dir, voler...) es deixen passar a la
-                     regla del filtre QueIniciFilter, que analitza si la subordinada té buit
-                     argumental ("Què creus que ha passat?") o és saturada ("Que creus que té raó?"). -->
-                <token inflected="yes" regexp="yes">semblar|parèixer</token>
-                <token>que</token>
-                <token><exception inflected="yes" regexp="yes">ser|fer|tenir</exception></token>
-            </antipattern>
-            <antipattern>
                 <token regexp="yes">que|què</token>
                 <token postag="&pronom_feble;" postag_regexp="yes" min="0"><exception inflected="yes">ho</exception></token>
                 <token>ho</token>
@@ -70915,6 +70996,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token skip="-1" regexp="yes" inflected="yes">ser|semblar|parèixer|estar</token>
                     <token>?</token>
                 </pattern>
+                <filter class="org.languagetool.rules.ca.QueIniciFilter" args="mode:completive"/>
                 <message>Si equival a "quina cosa", cal escriure <suggestion>què</suggestion>. S’escriu sense accent si la resposta és «sí» o «no».</message>
                 <example correction="Què"><marker>Que</marker> us sembla això que ha passat?</example>
                 <example correction="Què"><marker>Que</marker> és Camp Joliu?</example>
@@ -70932,6 +71014,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>Que són amics seus?</example>
                 <example>Que és fill teu?</example>
                 <example reason="pot ser ambigu">Que és la teva tia?</example>
+                <!-- semblar/parèixer + completiva: decideix el buit argumental -->
+                <example correction="Què"><marker>Que</marker> et sembla que digui?</example>
+                <example correction="Què"><marker>Que</marker> et sembla que falta?</example>
+                <example>Que et sembla que plou?</example>
+                <example>Que et sembla que neva?</example>
             </rule>
             <rule>
                 <antipattern>
@@ -71074,6 +71161,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token>que</token>
                     <token postag_regexp="yes" postag="&pronom_feble;" min="0"/>
                     <token regexp="yes" inflected="yes">semblar|parèixer|estar</token>
+                    <!-- Si segueix una completiva, decideix QueIniciFilter; si no, és sí/no
+                         ("Que et sembla natural?"). -->
+                    <token><exception>que</exception></token>
                 </antipattern>
                 <antipattern>
                     <token>que</token>
@@ -71309,6 +71399,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>Que et fa por?</example>
                 <example correction="Què"><marker>Que</marker> creus que és això?</example>
                 <example correction="Què"><marker>Que</marker> deis que fareu?</example>
+                <!--FIXME: <example correction="Què"><marker>Que</marker> creu que reflecteix aquest tema?</example>-->
                 <!-- completiva amb buit argumental (QueIniciFilter.completiveHasGap) -> "què" -->
                 <example correction="Què"><marker>Que</marker> creus que ha passat?</example>
                 <example correction="Què"><marker>Que</marker> creieu que hauríem de fer?</example>
@@ -71323,8 +71414,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                      "porta menjar": "menjar" s'etiqueta com a infinitiu (VMN), no com a nom, i
                      el CD de la subordinada no es veu ocupat. -->
                 <example type="triggers_error" reason="CD etiquetat com a infinitiu">Que dius que porta menjar?</example>
-                <!-- PENDENT: l'existencial "hi ha" no el resol el grup verbal de la subordinada. -->
-                <example type="triggers_error" reason="existencial hi haver">Que creu que hi ha alguna cosa?</example>
+                <!-- existencial "hi ha": el SN postverbal satura la subordinada (sí/no). -->
+                <example>Que creu que hi ha alguna cosa?</example>
                 <example correction="Què"><marker>Que</marker> busca la Mercè?</example>
                 <example correction="Què"><marker>Que</marker> t'ajuda a tirar avant?</example>
                 <example correction="Què"><marker>Que</marker> fas tot el dia a l'estudi?</example>
@@ -71344,6 +71435,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="Què"><marker>Que</marker> vols fer avui?</example>
                 <example correction="Què"><marker>Que</marker> vol fer?</example>
                 <example correction="Què"><marker>Que</marker> cal fer ara?</example>
+                <!-- verbs existencials/estatals en 3a persona: "què" pot ser el subjecte -->
+                <example correction="Què"><marker>Que</marker> queda per fer?</example>
+                <example correction="Què"><marker>Que</marker> falta?</example>
+                <example correction="Què"><marker>Que</marker> cal?</example>
+                <example correction="Què"><marker>Que</marker> costa?</example>
+                <example correction="Què"><marker>Que</marker> ocorre?</example>
+                <example correction="Què"><marker>Que</marker> esdevé?</example>
+                <example correction="Què"><marker>Que</marker> sobra?</example>
+                <example correction="Què"><marker>Que</marker> et queda?</example>
+                <example correction="Què"><marker>Que</marker> li falta?</example>
+                <example correction="Què"><marker>Que</marker> en queda?</example>
+                <!-- quedar-se (reflexiu) és sí/no: no s'ha d'accentuar -->
+                <example>Que es queda a classe?</example>
+                <example>Que s'ha quedat a dormir?</example>
                 <example correction="Què"><marker>Que</marker> has fet aquesta nit?</example>
                 <example correction="Què"><marker>Que</marker> has de fer aquesta nit?</example>
                 <example correction="Què"><marker>Que</marker> has de fer aquest cap de setmana?</example>
@@ -71638,6 +71743,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example correction="Que"><marker>Què</marker> et fa mal l'esquena?</example>
             <example>¿Què vols que faci?</example>
             <example>¿Què vols fer avui?</example>
+            <example>Què en trec llavors de fer-me savi?</example>
             <!-- completiva amb buit argumental: contingut, NO s'ha de corregir -->
             <example>Què creus que ha passat?</example>
             <example>Què penses que hem de fer?</example>
@@ -71651,8 +71757,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example>Què ha passat mare?</example>
             <example>Què et fa mal, amor meu?</example>
             <example>Què et fa por?</example>
+            <!-- semblar/parèixer + completiva: contingut, NO s'ha de corregir -->
+            <example>Què et sembla que digui?</example>
+            <example>Què et sembla que falta?</example>
+            <!-- semblar/parèixer + completiva impersonal: sí/no, sí que s'ha de corregir -->
+            <example correction="Que"><marker>Què</marker> et sembla que plou?</example>
+            <example correction="Que"><marker>Què</marker> et sembla que neva?</example>
             <example>Què fareu el dia que es canse i ho venga tot?</example>
             <example>Què tens intenció de fer?</example>
+            <!-- verbs existencials/estatals en 3a persona: "què" és subjecte, no s'ha de corregir -->
+            <example>Què queda per fer?</example>
+            <example>Què falta?</example>
+            <example>Què cal?</example>
+            <example>Què costa?</example>
+            <example>Què ocorre?</example>
+            <example>Què esdevé?</example>
+            <example>Què sobra?</example>
+            <example>Què en queda?</example>
+            <!-- quedar-se (reflexiu) és sí/no: sí que s'ha de corregir -->
+            <example correction="Que"><marker>Què</marker> es queda a classe?</example>
+            <example correction="Que"><marker>Què</marker> s'ha quedat a dormir?</example>
             <example>¿Què es pot plantejar l'any que ve?</example>
             <example>¿Què s'empatollaven, doncs, els mestres i els professors?</example>
             <example>Què s'empatollaven, doncs, els mestres i els professors?</example>
@@ -81280,39 +81404,41 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rulegroup id="HI_REDUNDANT" name="pronom 'hi' redundant">
             <antipattern>
-                <marker>
-                    <token>hi</token>
-                    <token min="0" max="2" postag="V.*" postag_regexp="yes"><exception inflected="yes">haver</exception></token>
-                    <token inflected="yes">haver</token>
-                </marker>
+                <token>hi</token>
+                <token min="0" max="2" postag="V.*" postag_regexp="yes"><exception inflected="yes">haver</exception></token>
+                <token inflected="yes">haver</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token regexp="yes">haver|havent</token>
-                    <token min="0" postag="P.*" postag_regexp="yes" spacebefore="no"/>
-                    <token inflected="yes" spacebefore="no">hi</token>
-                </marker>
+                <token regexp="yes">haver|havent</token>
+                <token min="0" postag="P.*" postag_regexp="yes" spacebefore="no"/>
+                <token inflected="yes" spacebefore="no">hi</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token skip="4">on</token>
-                    <token>hi</token>
-                    <token inflected="yes">ser</token>
-                </marker>
+                <token skip="4">on</token>
+                <token>hi</token>
+                <token inflected="yes">ser</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token>per</token>
-                    <token min="0">a</token>
-                    <token postag="V.N.*" postag_regexp="yes"/>
-                    <token min="0" max="2" spacebefore="no"><exception>-hi</exception></token>
-                    <token>-hi</token>
-                </marker>
+                <token>per</token>
+                <token min="0">a</token>
+                <token postag="V.N.*" postag_regexp="yes"/>
+                <token min="0" max="2" spacebefore="no"><exception>-hi</exception></token>
+                <token>-hi</token>
             </antipattern>
             <antipattern>
                 <token>s'</token>
                 <token>hi</token>
                 <token regexp="yes">val|valia</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">quals?</token>
+                <token regexp="yes">cosa|motiu|raó</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">cosa|motiu|raó</token>
+                <token inflected="yes">per</token>
+                <token postag="DA.*" postag_regexp="yes"/>
+                <token regexp="yes">quals?</token>
             </antipattern>
             <rule>
                 <pattern>
@@ -81396,20 +81522,35 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>És una situació en què tot s'hi val.</example>
             </rule>
             <rule>
-                <antipattern>
+                <pattern>
+                    <token postag="SPS00"><exception>de</exception></token>
+                    <token postag="DA.*" postag_regexp="yes"/>
+                    <token skip="6" regexp="yes">quals?<exception scope="next" postag="_PUNCT.*|C.*|.*LOC_CONJ.*" postag_regexp="yes"/></token>
                     <marker>
-                        <token regexp="yes">quals?</token>
-                        <token regexp="yes">cosa|motiu|raó</token>
+                        <token regexp="yes">s'|m'|t'</token>
+                        <token inflected="yes">hi</token>
+                        <token regexp="yes">h?[aeiou].*</token>
                     </marker>
-                </antipattern>
-                <antipattern>
+                </pattern>
+                <message>Possible redundància. Potser cal eliminar el pronom feble 'hi'.</message>
+                <suggestion>\4\6</suggestion>
+                <example correction="s'anava">Amb els quals <marker>s'hi anava</marker> a la consulta</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SPS00"><exception>de</exception></token>
+                    <token postag="DA.*" postag_regexp="yes"/>
+                    <token skip="6" regexp="yes">quals?<exception scope="next" postag="_PUNCT.*|C.*|.*LOC_CONJ.*" postag_regexp="yes"/></token>
                     <marker>
-                        <token regexp="yes">cosa|motiu|raó</token>
-                        <token inflected="yes">per</token>
-                        <token postag="DA.*" postag_regexp="yes"/>
-                        <token regexp="yes">quals?</token>
+                        <token regexp="yes">s'|m'|t'</token>
+                        <token inflected="yes">hi</token>
                     </marker>
-                </antipattern>
+                </pattern>
+                <message>Possible redundància. Potser cal eliminar el pronom feble 'hi'.</message>
+                <suggestion><match no="4" regexp_match="([smt])'" regexp_replace="e$1" case_conversion="preserve"/></suggestion>
+                <example correction="es">En els quals <marker>s'hi</marker> troba la consulta</example>
+            </rule>
+            <rule>
                 <pattern>
                     <token postag="SPS00"><exception>de</exception></token>
                     <token postag="DA.*" postag_regexp="yes"/>
@@ -83930,6 +84071,32 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="CASING" name="Majúscules i minúscules" type="typographical">
+        <rulegroup id="PARLAMENT_MAJ" name="Parlament en majúscula">
+            <rule>
+                <pattern>
+                    <marker>
+                        <token case_sensitive="yes">parlament</token>
+                    </marker>
+                    <token>de</token>
+                    <token min="0" postag="DA.*" postag_regexp="yes"/>
+                    <token regexp="yes">\p{Lu}.*</token>
+                </pattern>
+                <message>Si es tracta d'una institució política oficial, s'escriu amb majúscula.</message>
+                <suggestion><match no="1" case_conversion="firstupper"/></suggestion>
+                <example correction="Parlament">Vam visitar el <marker>parlament</marker> del Regne Unit.</example>
+            </rule>
+            <rule default="off">
+                <pattern>
+                    <marker>
+                        <token case_sensitive="yes">parlament</token>
+                    </marker>
+                    <token postag_regexp="yes" postag="AQ.*" regexp="yes">&gentilicis_ONU;</token>
+                </pattern>
+                <message>Si es tracta d'una institució política oficial, s'escriu amb majúscula.</message>
+                <suggestion><match no="1" case_conversion="firstupper"/></suggestion>
+                <example correction="Parlament">Vam visitar el <marker>parlament</marker> britànic.</example>
+            </rule>
+        </rulegroup>
         <rulegroup id="MOSSOS_D_ESQUADRA" name="Mossos d'Esquadra/mossos d'esquadra">
             <rule>
                 <antipattern case_sensitive="yes">
@@ -86099,7 +86266,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <antipattern case_sensitive="yes">
                 <token>Palau</token>
                 <token>d'</token>
-                <token>Hivern</token>
+                <token regexp="yes">Hivern|Estiu</token>
             </antipattern>
             <antipattern case_sensitive="yes">
                 <token>Primavera</token>
@@ -89414,6 +89581,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
     </category>
     <category id="INCORRECT_EXPRESSIONS" name="Expressions incorrectes" type="grammar">
+        <rule id="POSAR_ASSENTAR_CATEDRA" name="Calc de «poner/sentar cátedra»">
+            <pattern>
+                <token regexp="yes" inflected="yes">posar|sentar|assentar|sentir</token>
+                <token inflected="yes">càtedra</token>
+            </pattern>
+            <filter class="org.languagetool.rules.ca.AdjustVerbSuggestionsFilter" args="actions:None"/>
+            <message>Aquesta expressió és un calc del castellà. Useu una alternativa segons el context</message>
+            <suggestion>donar lliçons</suggestion>
+            <suggestion>pontificar</suggestion>
+            <suggestion>parlar ex cathedra</suggestion>
+            <suggestion>fer escola</suggestion>
+            <example correction="va donar lliçons|va pontificar|va parlar ex cathedra|va fer escola">El seu article <marker>va posar càtedra</marker> entre els experts.</example>
+            <example correction="dona lliçons|pontifica|parla ex cathedra|fa escola">Sempre <marker>senta càtedra</marker> en totes les reunions.</example>
+        </rule>
         <rule id="ENESIM" name="n-èsim">
             <pattern>
                 <token regexp="yes">[a-z]</token>
@@ -127104,6 +127285,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example>on s'assentaren els primers colonitzadors</example>
             <example>assentí</example>
             <example>tal negació s'assenta en un suport purament fàctic</example>
+            <example>La sentència que va dictar el tribunal va assentar un precedent.</example>
+            <example>La trobada va servir per a assentar les condicions d'aquell contracte.</example>
         </rule>
         <rulegroup id="SENTIR_ASSENTAR" name="*senten les bases">
             <rule>
@@ -127112,7 +127295,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <token inflected="yes" postag="V.*" postag_regexp="yes">sentir<exception>sent</exception></token>
                     </marker>
                     <token min="0" postag="D.*" postag_regexp="yes"/>
-                    <token inflected="yes" regexp="yes">base_[12]|fonament</token>
+                    <token inflected="yes" regexp="yes">base_[12]|fonament|precedent|condició</token>
                 </pattern>
                 <message>¿Volíeu dir <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">assentar</match></suggestion>?</message>
                 <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">establir</match></suggestion>
@@ -130658,6 +130841,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="PREFERABLE_EXPRESSIONS" name="Expressions preferibles" default="on" type="style">
+        <rule id="REAFIRMARSE_REFERMARSE" name="reafirmar-se -> refermar-se" default="off">
+            <pattern>
+                <and>
+                    <token inflected="yes">reafirmar</token>
+                    <token postag="_reflexiu"/>
+                </and>
+            </pattern>
+            <message>És preferible usar el verb 'refermar-se' (fer-se ferm).</message>
+            <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">refermar</match></suggestion>
+            <example correction="refermar">Es van <marker>reafirmar</marker> en la seva posició.</example>
+        </rule>
         <rulegroup id="A_CAUSA_DEL_FET_QUE" name="a causa del fet que -> pel fet que">
             <rule>
                 <pattern>
@@ -136431,6 +136625,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <url>https://esadir.cat/entrades/fitxa/id/2226</url>
             <!-- <url>https://www.ub.edu/llibre-estil/criteri.php?id=937</url> -->
             <rule>
+                <pattern>
+                    <marker>
+                        <token postag="V.*" postag_regexp="yes" inflected="yes">realitzar</token>
+                    </marker>
+                    <token>els</token>
+                    <token min="0">seus</token>
+                    <token>estudis</token>
+                </pattern>
+                <message>Ús abusiu del v. 'realitzar'. Considereu una opció alternativa.</message>
+                <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">cursar</match></suggestion>
+                <example correction="cursar">Va <marker>realitzar</marker> els seus estudis de música al conservatori de París.</example>
+                <example correction="cursar">Va <marker>realitzar</marker> els estudis de música al conservatori de París.</example>
+            </rule>
+            <rule>
                 <antipattern>
                     <token inflected="yes">sol·licitud</token>
                     <token regexp="yes">de|d'</token>
@@ -138064,14 +138272,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <marker>
                     <token inflected="yes">venir</token>
                     <token inflected="yes" postag="V.P.*" postag_regexp="yes">donar</token>
+                    <token inflected="yes">per</token>
                 </marker>
-                <token inflected="yes">per</token>
             </pattern>
             <message>Expressió incorrecta amb valor causal. En altres sentits també és preferible evitar-la.</message>
-            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">causar</match></suggestion>
-            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">definir</match></suggestion>
-            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">expressar</match></suggestion>
-            <example correction="eren causades|eren definides|eren expressades">Les pluges <marker>venien donades</marker> pel canvi climàtic.</example>
+            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">determinar</match> \3</suggestion>
+            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">expressar</match> \3</suggestion>
+            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">definir</match> \3</suggestion>
+            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VS$1">ser</match> <match no="2" postag="(V.P.*)" postag_regexp="yes" postag_replace="$1">causar</match> \3</suggestion>
+            <suggestion><match no="1" postag="VM(.*)" postag_regexp="yes" postag_replace="VM$1">correspondre</match> a</suggestion>
+            <!-- s'obtenen a partir de -->
+            <example correction="eren determinades pe|eren expressades pe|eren definides pe|eren causades pe|corresponien a">Les pluges <marker>venien donades pe</marker>l canvi climàtic.</example>
         </rule>
         <rulegroup id="DIFERENT_A" name="diferent a">
             <!--<url>http://esadir.cat/entrades/fitxa/node/diferent</url>-->
@@ -147175,7 +147386,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
         <rule id="SECAR" name="secar" tags="picky">
             <pattern>
-                <token postag="(V.+)" postag_regexp="yes" inflected="yes">secar<exception postag="_GN_FS"/></token>
+                <token postag="(V.+)" postag_regexp="yes" inflected="yes">secar<exception postag="_GN_FS"/><exception case_sensitive="yes">SECAM</exception></token>
             </pattern>
             <message>Paraula admesa només en alguns diccionaris.</message>
             <suggestion><match no="1" postag="(V.+)" postag_regexp="yes" postag_replace="$1">assecar</match></suggestion>
@@ -150805,7 +151016,7 @@ No t'ho explicaré, no cal que em burxis més-->
                 <example>Que ha acceptat amb qui, em pregunto.</example>
             </rule>
         </rulegroup>
-        <rulegroup id="COMA_SUBJECTE_PREDICAT" name="coma innecessària entre subjecte i predicat">
+        <rulegroup id="COMMA_SUBJECTE_PREDICAT" name="coma innecessària entre subjecte i predicat">
             <url>http://www.ccma.cat/llibredestil/manual-dus/coma</url>
             <antipattern>
                 <token>és</token>
@@ -150868,6 +151079,32 @@ No t'ho explicaré, no cal que em burxis més-->
                 <example>Tota la resta, em sembla, són estafes.</example>
                 <example>Tota la resta, em sembla a mi, són estafes.</example>
             </antipattern>
+            <rule id="COMMA_SUBJECTE_PREDICAT_WIKI" name="Jaume I (Montpeller-Vallència), fou sobirà." default="temp_off">
+                <!-- Ha de ser més restrictiu, estrictament noms propis -->
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token postag="NP.*|UNKNOWN|AO0CN0" postag_regexp="yes" min="1" max="5" case_sensitive="yes" regexp="yes">\p{Lu}.*|[XIV]+<exception postag="V.*|RG|LOC_ADV" postag_regexp="yes"/><exception scope="next" postag="V.*|RG|LOC_ADV" postag_regexp="yes"/><exception regexp="yes" inflected="yes">&professions;|&carrecs;</exception></token>
+                    <token skip="30">(</token>
+                    <token>)</token>
+                    <marker>
+                        <token>,</token>
+                    </marker>
+                    <token min="0" max="2" regexp="yes">&pronom_feble_formes_davant;</token>
+                    <token postag="V...3S.." postag_regexp="yes"/>
+                </pattern>
+                <message>Probablement sobra la coma entre subjecte i predicat.</message>
+                <suggestion/>
+                <example correction="">Jaume I (Montpeller-València)<marker>,</marker> fou rei sobirà.</example>
+                <example correction="">Francesc Serés (Saidí, 1972)<marker>,</marker> és autor d’Els ventres de la terra (2000)</example>
+                <example correction="">Pinotxo (en italià Pinocchio)<marker>,</marker> és el titella de fusta protagonista del llibre “Le aventure di Pinocchio”.</example>
+                <example correction="">Pau Audouard Déglaire (Havana,1856 - Barcelona, 1918)<marker>,</marker> és un dels fotògrafs barcelonins més rellevants de finals del segle XIX i principis del XX.</example>
+                <example>Canonge d'Elna (Rosselló), fou enviat a Roma el 1657.</example>
+                <example>Presa per França (1500), fou cedida conjuntament als cantons d'Uri.</example>
+                <example>Bisbe de Neocesarea de Capadòcia (~240), evangelitzà la Capadòcia i el Pont.</example>
+                <example>Bisbe de Cadis (1879), fou enviat pel papa a Gibraltar.</example>
+                <example>Canonge arxiver d'Eivissa per oposició (1913), fundà el Centre d'Acció Social.</example>
+                <example>Sobirà d'Ambohimanga (1787), enfortí la seva autoritat.</example>
+            </rule>
             <rule>
                 <pattern>
                     <token postag="SENT_START"/>
@@ -153677,7 +153914,7 @@ No t'ho explicaré, no cal que em burxis més-->
             <rule>
                 <pattern>
                     <marker>
-                        <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|complement.*|DN.*|_GV_|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*</exception><exception regexp="yes" inflected="yes">neologismes?|prefix|prefixos|projectes?|símbols?|factors?|mots?|paraul(a|es)|termes?|expressi(ó|ons)|vocables?|nombres?|entrad(a|es)|lletr(a|es)|colors?|vegad(a|es)|volt(a|es)|cops?|ocasió|ocasions|noms?|majoria|substantius?|objectes?|&dies_setmana;|&unitats_temps;|tipus|tema|mini|micro|macro|feu|&parts_dia;|col·lega|col·legues|anomenada</exception></token>
+                        <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|complement.*|DN.*|_GV_|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*</exception><exception regexp="yes" inflected="yes">denominació|denominacions|neologismes?|prefix|prefixos|projectes?|símbols?|factors?|mots?|paraul(a|es)|termes?|expressi(ó|ons)|vocables?|nombres?|entrad(a|es)|lletr(a|es)|colors?|vegad(a|es)|volt(a|es)|cops?|ocasió|ocasions|noms?|majoria|substantius?|objectes?|&dies_setmana;|&unitats_temps;|tipus|tema|mini|micro|macro|feu|&parts_dia;|col·lega|col·legues|anomenada</exception></token>
                         <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|_GN_.*|DN.*|_loc_enma|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*|fra|don|&dies_setmana;|.+ador(a|s|es)?|caser(a|s|es)?|insígnia|top|fetitxe|crec|bleda|bledes|torracollons|tocacollons|alfa|beta</exception></token>
                     </marker>
                 </pattern>
@@ -157321,6 +157558,27 @@ No t'ho explicaré, no cal que em burxis més-->
             </rule>
         </rulegroup>
         <rulegroup id="DONAR_COMPTE" name="*donar-se compte/adonar-se">
+            <antipattern>
+                <token inflected="yes">es</token>
+                <token min="0" max="6" postag="[VSP].*" postag_regexp="yes"><exception inflected="yes">donar</exception></token>
+                <token inflected="yes">donar</token>
+                <token>compte</token>
+                <token skip="1" regexp="yes">a|en</token>
+                <token regexp="yes">ple|plenari|congrés|ajuntament|conselleria|ministeri|ministre|govern|conseller|alcalde|batl?le|senat|superior|hisenda|direcció|director|president|presidència|comissió|comitè</token>
+            </antipattern>
+            <antipattern>
+                <token postag="SPS00"/>
+                <token>compte</token>
+            </antipattern>
+            <antipattern>
+                <token inflected="yes">donar</token>
+                <token>compte</token>
+                <token regexp="yes">de|d'</token>
+                <token postag="DA.*" postag_regexp="yes"/>
+                <token regexp="yes" inflected="yes">pla|informe|report</token>
+                <example>També s’ha donat compte dels plans tècnics de gestió cinegètica.</example>
+                <example>En el decurs del Ple s’ha donat compte de l’Informe de la Comissió Permanent.</example>
+            </antipattern>
             <rule>
                 <pattern>
                     <token inflected="yes">adonar</token>
@@ -157336,18 +157594,27 @@ No t'ho explicaré, no cal que em burxis més-->
                 <example correction="">Va adonar-se'n <marker>compte</marker> massa tard.</example>
             </rule>
             <rule>
-                <antipattern>
-                    <token inflected="yes">es</token>
-                    <token min="0" max="6" postag="[VSP].*" postag_regexp="yes"><exception inflected="yes">donar</exception></token>
-                    <token inflected="yes">donar</token>
+                <pattern>
+                    <and>
+                        <token inflected="yes">donar</token>
+                        <token postag="_reflexiu"><exception postag="_reflexiu_complement"/></token>
+                    </and>
                     <token>compte</token>
-                    <token skip="1" regexp="yes">a|en</token>
-                    <token regexp="yes">ple|plenari|congrés|ajuntament|conselleria|ministeri|ministre|govern|conseller|alcalde|batl?le|senat|superior|hisenda|direcció|director|president|presidència</token>
-                </antipattern>
-                <antipattern>
-                    <token postag="SPS00"/>
-                    <token>compte</token>
-                </antipattern>
+                </pattern>
+                <filter class="org.languagetool.rules.ca.AdjustVerbSuggestionsFilter" args="numberFromNextWords:false"/>
+                <message>"Donar-se compte" és una expressió incorrecta si equival a 'adonar-se'; és correcta si vol dir 'retre compte'.</message>
+                <suggestion>adonar-se</suggestion>
+                <example correction="s'adonin">Això farà que alguns <marker>es donin compte</marker> que la situació és irreversible.</example>
+                <example correction="Te n'has adonat"><marker>Te n'has donat compte</marker>?</example>
+                <example correction="Es va adonar"><marker>Es va donar compte</marker> de l'error.</example>
+                <example correction="s'adona">Joan <marker>es dóna compte</marker> de l'error.</example>
+                <example correction="Ens vam tornar a adonar"><marker>Ens vàrem tornar a donar compte</marker> de l'error.</example>
+                <example>D'aquest Decret se n'ha donat compte al Ple de l'Ajuntament</example>
+                <example>Encara em cal donar compte d'un altre recull.</example>
+                <example>Michael Kirby ens en dóna compte a Anàlisi estructural.</example>
+                <example>¿De què m’havia d’haver adonat?</example>
+            </rule>
+            <rule>
                 <pattern>
                     <and>
                         <token inflected="yes" skip="6">donar</token>
@@ -157357,13 +157624,8 @@ No t'ho explicaré, no cal que em burxis més-->
                 </pattern>
                 <message>"Donar-se compte" és una expressió incorrecta si equival a 'adonar-se'; és correcta si vol dir 'retre compte'.</message>
                 <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1" include_skipped="all">adonar</match></suggestion>
-                <example correction="adonat">Te n'has <marker>donat compte</marker>?</example>
                 <example correction="adonar a vegades">Se n'hauria hagut de <marker>donar a vegades compte</marker>?</example>
                 <example correction="adonant-nos, d'alguna manera,">Vam acabar <marker>donant-nos, d'alguna manera, compte</marker> del que passava.</example>
-                <example correction="adonar">Es va <marker>donar compte</marker> de l'error.</example>
-                <example correction="adonar-te">Vas <marker>donar-te compte</marker> de l'error.</example>
-                <example correction="adona">Joan es <marker>dóna compte</marker> de l'error.</example>
-                <example correction="adonar">Ens vàrem tornar a <marker>donar compte</marker> de l'error.</example>
                 <example>D'aquest Decret se n'ha donat compte al Ple de l'Ajuntament</example>
                 <example>Encara em cal donar compte d'un altre recull.</example>
                 <example>Michael Kirby ens en dóna compte a Anàlisi estructural.</example>
@@ -157398,6 +157660,7 @@ No t'ho explicaré, no cal que em burxis més-->
                 <message>"Donar-se compte" és una expressió incorrecta si equival a 'adonar-se'; és correcta si vol dir 'retre compte'.</message>
                 <suggestion>adonar\2</suggestion>
                 <example correction="adonar-me">Ho vaig escriure després de <marker>donar-me compte</marker> d'això.</example>
+                <example correction="adonar-te">Vas <marker>donar-te compte</marker> de l'error.</example>
             </rule>
         </rulegroup>
         <rulegroup id="PORTAR_EMPORTAR" name="portar-se/emportar-se">
@@ -162588,6 +162851,19 @@ No t'ho explicaré, no cal que em burxis més-->
                 <suggestion>alguna cosa</suggestion>
                 <example correction="alguna cosa">Si <marker>quelcom</marker> falla.</example>
                 <example correction="Alguna cosa"><marker>Quelcom</marker> ha fallat.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>cada</token>
+                    <marker>
+                        <token>cop</token>
+                    </marker>
+                    <token regexp="yes">que|més|menys|major|menor|superior|inferior</token>
+                </pattern>
+                <message>Adaptació al valencià.</message>
+                <suggestion>vegada</suggestion>
+                <example correction="vegada">Cada <marker>cop</marker> que ve.</example>
+                <example correction="vegada">Cada <marker>cop</marker> més gran.</example>
             </rule>
             <rule>
                 <pattern>
