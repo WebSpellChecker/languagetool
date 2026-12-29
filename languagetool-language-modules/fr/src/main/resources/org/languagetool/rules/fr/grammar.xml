@@ -125929,7 +125929,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example correction="…">Il viendra<marker>...</marker> peut-être demain.</example>
         </rule>
         <!-- French quotation marks -->
-        <rulegroup id="GUILLEMETS_FRANCAIS" name="guillemets droits ou anglais → guillemets français" default="off">
+        <rulegroup id="GUILLEMETS_FRANCAIS" name="guillemets droits ou anglais → guillemets français" default="on">
             <rule>
                 <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;!“[^”]{0,2000})&quot_start;("&quot_sp;)&quot_text;(?:(?:&quot_curly;|&quot_french;|&quot_inch;”|&quot_inch_inside;)&quot_text;)*(?&lt;=[^\s"\u00a0\u202f])&quot_sp;"(?!\p{L})(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;|&quot_inch;”|&quot_inch;")&quot_text;)*»)</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
